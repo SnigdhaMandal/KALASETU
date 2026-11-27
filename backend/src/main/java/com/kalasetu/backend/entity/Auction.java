@@ -1,4 +1,3 @@
-
 package com.kalasetu.backend.entity;
 
 import jakarta.persistence.*;
@@ -22,6 +21,9 @@ public class Auction {
 
     @Column(precision = 12, scale = 2)
     private BigDecimal currentHighestBid;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal minimumIncrement = new BigDecimal("50.00");
 
     @Column(nullable = false)
     private LocalDateTime startTime;
@@ -51,9 +53,10 @@ public class Auction {
         if (status == null) {
             status = AuctionStatus.UPCOMING;
         }
+        if (minimumIncrement == null) {
+            minimumIncrement = new BigDecimal("50.00");
+        }
     }
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -85,6 +88,14 @@ public class Auction {
 
     public void setCurrentHighestBid(BigDecimal currentHighestBid) {
         this.currentHighestBid = currentHighestBid;
+    }
+
+    public BigDecimal getMinimumIncrement() {
+        return minimumIncrement != null ? minimumIncrement : new BigDecimal("50.00");
+    }
+
+    public void setMinimumIncrement(BigDecimal minimumIncrement) {
+        this.minimumIncrement = minimumIncrement;
     }
 
     public LocalDateTime getStartTime() {

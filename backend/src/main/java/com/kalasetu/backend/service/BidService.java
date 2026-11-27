@@ -48,7 +48,6 @@ public class BidService {
 
         LocalDateTime now = LocalDateTime.now();
 
-        // Ensure status reflects the current clock even between scheduler ticks
         if (auction.getStatus() == AuctionStatus.UPCOMING
                 && !now.isBefore(auction.getStartTime())
                 && now.isBefore(auction.getEndTime())) {
@@ -76,6 +75,7 @@ public class BidService {
         }
 
         BigDecimal currentHighest = auction.getCurrentHighestBid();
+
         if (currentHighest == null) {
             if (amount.compareTo(auction.getStartingPrice()) < 0) {
                 throw new BadRequestException(

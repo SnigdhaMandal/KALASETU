@@ -14,5 +14,11 @@ public interface BidRepository extends JpaRepository<Bid, Long> {
 
     List<Bid> findByAuctionIdOrderByBidTimeDesc(Long auctionId);
 
+    List<Bid> findByBidderIdOrderByBidTimeDesc(Long bidderId);
+
     long countByAuctionId(Long auctionId);
+
+    long countByAuctionProductSellerId(Long sellerId);
+
+    void deleteByAuctionId(Long auctionId);
 }

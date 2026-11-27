@@ -63,7 +63,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (requiresSellerRole(method, path)) {
             AuthenticatedUser user = (AuthenticatedUser) request.getAttribute(AuthenticatedUser.REQUEST_ATTRIBUTE);
             if (user == null || (user.role() != Role.SELLER && user.role() != Role.ADMIN)) {
-                writeError(response, HttpStatus.FORBIDDEN, "Only artist/seller accounts can create products or auctions.");
+                writeError(response, HttpStatus.FORBIDDEN, "Only artist/seller accounts can manage products or auctions.");
                 return;
             }
         }
@@ -72,22 +72,38 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     }
 
     private boolean isProtectedEndpoint(String method, String path) {
-        if (path.equals("/api/users/me")) {
+        if (path.equals("/api/users/me")
+                || path.startsWith("/api/saved-products")
+                || path.startsWith("/api/dashboard")) {
             return true;
         }
         if (HttpMethod.POST.matches(method)) {
             return path.equals("/api/products")
                     || path.equals("/api/auctions")
-                    || path.equals("/api/bids");
+                    || (path.startsWith("/api/auctions/") && path.endsWith("/cancel"))
+                    || path.equals("/api/bids")
+                    || path.equals("/api/uploads");
+        }
+        if (HttpMethod.PUT.matches(method) || HttpMethod.DELETE.matches(method)) {
+            return path.startsWith("/api/products");
         }
         return false;
     }
 
     private boolean requiresSellerRole(String method, String path) {
-        if (!HttpMethod.POST.matches(method)) {
-            return false;
+        if (path.equals("/api/dashboard/seller")) {
+            return true;
         }
-        return path.equals("/api/products") || path.equals("/api/auctions");
+        if (HttpMethod.POST.matches(method)) {
+            return path.equals("/api/products")
+                    || path.equals("/api/auctions")
+                    || (path.startsWith("/api/auctions/") && path.endsWith("/cancel"))
+                    || path.equals("/api/uploads");
+        }
+        if (HttpMethod.PUT.matches(method) || HttpMethod.DELETE.matches(method)) {
+            return path.startsWith("/api/products");
+        }
+        return false;
     }
 
     private void writeError(HttpServletResponse response, HttpStatus status, String message) throws IOException {

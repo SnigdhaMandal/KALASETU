@@ -15,6 +15,9 @@ public class AuctionRequest {
     @DecimalMin(value = "1.00", message = "Starting price must be at least 1.00")
     private BigDecimal startingPrice;
 
+    @DecimalMin(value = "1.00", message = "Minimum bid increment must be at least 1.00")
+    private BigDecimal minimumIncrement;
+
     @NotNull(message = "Start time is required")
     private LocalDateTime startTime;
 
@@ -35,6 +38,14 @@ public class AuctionRequest {
 
     public void setStartingPrice(BigDecimal startingPrice) {
         this.startingPrice = startingPrice;
+    }
+
+    public BigDecimal getMinimumIncrement() {
+        return minimumIncrement;
+    }
+
+    public void setMinimumIncrement(BigDecimal minimumIncrement) {
+        this.minimumIncrement = minimumIncrement;
     }
 
     public LocalDateTime getStartTime() {

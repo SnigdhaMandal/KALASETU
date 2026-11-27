@@ -14,6 +14,12 @@ public interface AuctionRepository extends JpaRepository<Auction, Long> {
 
     boolean existsByProductIdAndStatusIn(Long productId, Collection<AuctionStatus> statuses);
 
+    List<Auction> findByProductId(Long productId);
+
+    List<Auction> findByProductSellerIdOrderByCreatedAtDesc(Long sellerId);
+
+    List<Auction> findByWinnerIdOrderByEndTimeDesc(Long winnerId);
+
     List<Auction> findByStatusAndStartTimeLessThanEqual(AuctionStatus status, LocalDateTime time);
 
     List<Auction> findByStatusInAndEndTimeLessThanEqual(Collection<AuctionStatus> statuses, LocalDateTime time);

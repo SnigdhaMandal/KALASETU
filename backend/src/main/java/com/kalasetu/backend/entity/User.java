@@ -1,4 +1,3 @@
-
 package com.kalasetu.backend.entity;
 
 import jakarta.persistence.*;
@@ -18,12 +17,19 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(length = 20)
+    private String phone;
+
     @Column(nullable = false)
     private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
+
+    private String passwordResetCode;
+
+    private LocalDateTime passwordResetExpiry;
 
     private LocalDateTime createdAt;
 
@@ -34,8 +40,6 @@ public class User {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -61,6 +65,14 @@ public class User {
         this.email = email;
     }
 
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
     public String getPassword() {
         return password;
     }
@@ -75,6 +87,22 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getPasswordResetCode() {
+        return passwordResetCode;
+    }
+
+    public void setPasswordResetCode(String passwordResetCode) {
+        this.passwordResetCode = passwordResetCode;
+    }
+
+    public LocalDateTime getPasswordResetExpiry() {
+        return passwordResetExpiry;
+    }
+
+    public void setPasswordResetExpiry(LocalDateTime passwordResetExpiry) {
+        this.passwordResetExpiry = passwordResetExpiry;
     }
 
     public LocalDateTime getCreatedAt() {

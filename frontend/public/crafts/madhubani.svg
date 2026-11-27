@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7ead9"/>
+      <stop offset="100%" stop-color="#e9c89b"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="460" fill="url(#bg1)"/>
+  <rect x="30" y="30" width="840" height="400" fill="none" stroke="#8b3a24" stroke-width="5"/>
+  <rect x="44" y="44" width="812" height="372" fill="none" stroke="#c88d32" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="450" cy="230" r="140" fill="#fff7ec" stroke="#8b3a24" stroke-width="4"/>
+  <circle cx="450" cy="230" r="112" fill="none" stroke="#1b5e5a" stroke-width="3"/>
+  <path d="M450 110 C490 175, 535 205, 450 345 C365 205, 410 175, 450 110 Z" fill="#b4432c"/>
+  <path d="M350 230 C410 190, 490 190, 550 230 C490 270, 410 270, 350 230 Z" fill="#d98a2b" opacity="0.88"/>
+  <circle cx="450" cy="230" r="28" fill="#1b5e5a"/>
+  <circle cx="450" cy="230" r="12" fill="#f7ead9"/>
+  <g fill="#8b3a24" opacity="0.75">
+    <circle cx="150" cy="130" r="34"/><circle cx="750" cy="130" r="34"/>
+    <circle cx="150" cy="330" r="34"/><circle cx="750" cy="330" r="34"/>
+  </g>
+</svg>

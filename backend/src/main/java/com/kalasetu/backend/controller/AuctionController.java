@@ -34,9 +34,20 @@ public class AuctionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<AuctionResponse> cancelAuction(
+            @PathVariable Long id,
+            @RequestAttribute(AuthenticatedUser.REQUEST_ATTRIBUTE) AuthenticatedUser authUser) {
+        return ResponseEntity.ok(auctionService.cancelAuction(id, authUser.id()));
+    }
+
     @GetMapping
-    public List<AuctionResponse> getAllAuctions(@RequestParam(required = false) AuctionStatus status) {
-        return auctionService.getAllAuctions(status);
+    public List<AuctionResponse> getAllAuctions(
+            @RequestParam(required = false) AuctionStatus status,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) String sort) {
+        return auctionService.getAllAuctions(status, categoryId, query, sort);
     }
 
     @GetMapping("/{id}")

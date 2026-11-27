@@ -4,6 +4,7 @@ import com.kalasetu.backend.entity.AuctionStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class AuctionResponse {
 
@@ -12,12 +13,16 @@ public class AuctionResponse {
     private String productTitle;
     private String productDescription;
     private String productImageUrl;
+    private List<String> galleryUrls;
     private Long categoryId;
     private String categoryName;
     private Long sellerId;
     private String sellerName;
+    private String sellerShopName;
+    private String sellerDescription;
     private BigDecimal startingPrice;
     private BigDecimal currentHighestBid;
+    private BigDecimal minimumIncrement;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private AuctionStatus status;
@@ -34,12 +39,16 @@ public class AuctionResponse {
             String productTitle,
             String productDescription,
             String productImageUrl,
+            List<String> galleryUrls,
             Long categoryId,
             String categoryName,
             Long sellerId,
             String sellerName,
+            String sellerShopName,
+            String sellerDescription,
             BigDecimal startingPrice,
             BigDecimal currentHighestBid,
+            BigDecimal minimumIncrement,
             LocalDateTime startTime,
             LocalDateTime endTime,
             AuctionStatus status,
@@ -51,12 +60,16 @@ public class AuctionResponse {
         this.productTitle = productTitle;
         this.productDescription = productDescription;
         this.productImageUrl = productImageUrl;
+        this.galleryUrls = galleryUrls;
         this.categoryId = categoryId;
         this.categoryName = categoryName;
         this.sellerId = sellerId;
         this.sellerName = sellerName;
+        this.sellerShopName = sellerShopName;
+        this.sellerDescription = sellerDescription;
         this.startingPrice = startingPrice;
         this.currentHighestBid = currentHighestBid;
+        this.minimumIncrement = minimumIncrement;
         this.startTime = startTime;
         this.endTime = endTime;
         this.status = status;
@@ -85,6 +98,10 @@ public class AuctionResponse {
         return productImageUrl;
     }
 
+    public List<String> getGalleryUrls() {
+        return galleryUrls;
+    }
+
     public Long getCategoryId() {
         return categoryId;
     }
@@ -101,12 +118,24 @@ public class AuctionResponse {
         return sellerName;
     }
 
+    public String getSellerShopName() {
+        return sellerShopName;
+    }
+
+    public String getSellerDescription() {
+        return sellerDescription;
+    }
+
     public BigDecimal getStartingPrice() {
         return startingPrice;
     }
 
     public BigDecimal getCurrentHighestBid() {
         return currentHighestBid;
+    }
+
+    public BigDecimal getMinimumIncrement() {
+        return minimumIncrement;
     }
 
     public LocalDateTime getStartTime() {

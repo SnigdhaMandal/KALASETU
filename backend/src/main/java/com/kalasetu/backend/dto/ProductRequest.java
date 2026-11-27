@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.util.List;
+
 public class ProductRequest {
 
     @NotBlank(message = "Product title is required")
@@ -14,7 +16,10 @@ public class ProductRequest {
     @Size(max = 2000)
     private String description;
 
+    @Size(max = 500)
     private String imageUrl;
+
+    private List<String> galleryUrls;
 
     @NotNull(message = "Category ID is required")
     private Long categoryId;
@@ -44,6 +49,14 @@ public class ProductRequest {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public List<String> getGalleryUrls() {
+        return galleryUrls;
+    }
+
+    public void setGalleryUrls(List<String> galleryUrls) {
+        this.galleryUrls = galleryUrls;
     }
 
     public Long getCategoryId() {

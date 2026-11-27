@@ -1,58 +1,26 @@
-import { useState } from "react";
-import { formatTimeRemaining } from "../utils/time";
+import { Link } from "react-router-dom";
+import { resolveMediaUrl } from "../api/client";
+import { formatDateTime, formatStatusLabel, formatTimeRemaining } from "../utils/time";
 
-export function AuctionCard({ auction, currentUser, onPlaceBid, onSelectAuction, onRequireLogin }) {
-  const [bidAmount, setBidAmount] = useState("");
-  const [bidFeedback, setBidFeedback] = useState("");
-  const [bidError, setBidError] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-
-  const isSeller = currentUser && currentUser.id === auction.sellerId;
-  const minimumBid =
-    auction.currentHighestBid != null
-      ? Number(auction.currentHighestBid) + 1
-      : Number(auction.startingPrice);
-
-  const handleBidSubmit = async (e) => {
-    e.preventDefault();
-    if (!currentUser) {
-      onRequireLogin();
-      return;
-    }
-    if (!bidAmount || Number(bidAmount) <= 0) {
-      setBidError(true);
-      setBidFeedback("Enter a valid bid amount.");
-      return;
-    }
-
-    setSubmitting(true);
-    setBidFeedback("");
-    setBidError(false);
-
-    try {
-      await onPlaceBid(auction.id, Number(bidAmount));
-      setBidFeedback("Bid placed!");
-      setBidAmount("");
-    } catch (err) {
-      setBidError(true);
-      setBidFeedback(err.message || "Bid failed. Try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+export function AuctionCard({ auction }) {
+  const imageSrc = resolveMediaUrl(auction.productImageUrl);
+  const truncatedDesc =
+    auction.productDescription && auction.productDescription.length > 95
+      ? `${auction.productDescription.slice(0, 95)}...`
+      : auction.productDescription;
 
   return (
     <article className="auction-card">
-      <div className="art-placeholder" onClick={() => onSelectAuction(auction)}>
-        {auction.productImageUrl ? (
-          <img src={auction.productImageUrl} alt={auction.productTitle} />
+      <Link to={`/auctions/${auction.id}`} className="art-placeholder">
+        {imageSrc ? (
+          <img src={imageSrc} alt={auction.productTitle} />
         ) : (
-          <span>🎨</span>
+          <img src="/crafts/madhubani.svg" alt={auction.productTitle} />
         )}
         <span className={`status-badge status-${auction.status.toLowerCase()}`}>
-          {auction.status}
+          {formatStatusLabel(auction.status)}
         </span>
-      </div>
+      </Link>
 
       <div className="auction-meta">
         <span className="category-pill">{auction.categoryName}</span>
@@ -64,22 +32,26 @@ export function AuctionCard({ auction, currentUser, onPlaceBid, onSelectAuction,
         </span>
       </div>
 
-      <h3 onClick={() => onSelectAuction(auction)} className="clickable-title">
-        {auction.productTitle}
-      </h3>
-      <p className="artist-byline">By {auction.sellerName}</p>
+      <Link to={`/auctions/${auction.id}`} className="clickable-title">
+        <h3>{auction.productTitle}</h3>
+      </Link>
+
+      <p className="card-description">{truncatedDesc}</p>
+      <p className="artist-byline">
+        By <strong>{auction.sellerShopName || auction.sellerName}</strong>
+      </p>
 
       <div className="price-row">
         <div>
-          <span className="price-label">Starting</span>
+          <span className="price-label">Starting Price</span>
           <strong>₹{auction.startingPrice}</strong>
         </div>
         <div>
           <span className="price-label">
-            {auction.currentHighestBid != null ? "Highest Bid" : "No bids yet"}
+            {auction.currentHighestBid != null ? "Highest Bid" : "Current Bid"}
           </span>
           <strong>
-            ₹{auction.currentHighestBid != null ? auction.currentHighestBid : auction.startingPrice}
+            {auction.currentHighestBid != null ? `₹${auction.currentHighestBid}` : "No bids yet"}
           </strong>
         </div>
         <div>
@@ -88,43 +60,18 @@ export function AuctionCard({ auction, currentUser, onPlaceBid, onSelectAuction,
         </div>
       </div>
 
+      <div className="schedule-row">
+        <span>Starts: {formatDateTime(auction.startTime)}</span>
+        <span>Ends: {formatDateTime(auction.endTime)}</span>
+      </div>
+
       {auction.status === "ENDED" && auction.winnerName && (
         <p className="winner-banner">Won by {auction.winnerName}</p>
       )}
 
-      {auction.status === "ACTIVE" && !isSeller && (
-        <form className="bid-section" onSubmit={handleBidSubmit}>
-          <input
-            type="number"
-            min={minimumBid}
-            step="1"
-            placeholder={`Min ₹${minimumBid}`}
-            value={bidAmount}
-            onChange={(e) => setBidAmount(e.target.value)}
-          />
-          <button type="submit" disabled={submitting}>
-            {submitting ? "Bidding..." : "Place Bid"}
-          </button>
-        </form>
-      )}
-
-      {auction.status === "ACTIVE" && isSeller && (
-        <p className="seller-note">Your listing — live bidding in progress</p>
-      )}
-
-      {bidFeedback && (
-        <p className={bidError ? "form-feedback error" : "form-feedback success"}>
-          {bidFeedback}
-        </p>
-      )}
-
-      <button
-        type="button"
-        className="details-btn"
-        onClick={() => onSelectAuction(auction)}
-      >
-        View Story &amp; Bids
-      </button>
+      <Link to={`/auctions/${auction.id}`} className="details-btn">
+        View Auction Details
+      </Link>
     </article>
   );
 }

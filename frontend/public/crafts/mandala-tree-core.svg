@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <radialGradient id="medallionSky" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#fdf9eb"/>
+      <stop offset="52%" stop-color="#efe3b8"/>
+      <stop offset="100%" stop-color="#c97d2c"/>
+    </radialGradient>
+    <radialGradient id="sunOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="38%" stop-color="#f7c85c"/>
+      <stop offset="78%" stop-color="#d78024" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#c0661b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="medallionClip">
+      <circle cx="250" cy="250" r="208"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#medallionClip)">
+    <circle cx="250" cy="250" r="210" fill="url(#medallionSky)"/>
+
+    <!-- Warm glowing orbs flanking trunk -->
+    <circle cx="152" cy="306" r="88" fill="url(#sunOrb)"/>
+    <circle cx="348" cy="306" r="88" fill="url(#sunOrb)"/>
+    <g stroke="#fff5cf" stroke-opacity="0.45" stroke-width="1.2">
+      <circle cx="152" cy="306" r="34"/>
+      <circle cx="152" cy="306" r="52"/>
+      <circle cx="348" cy="306" r="34"/>
+      <circle cx="348" cy="306" r="52"/>
+    </g>
+
+    <!-- Tree of Life trunk & roots -->
+    <path d="M236 220 C238 280, 234 368, 212 438 C236 446, 266 446, 288 438 C266 368, 262 280, 264 220 Z"
+          fill="#4a382c" stroke="#2d2119" stroke-width="2"/>
+    <path d="M248 232 C248 292, 246 365, 240 434" stroke="#7d6452" stroke-width="4" stroke-linecap="round"/>
+    <path d="M254 248 C256 300, 258 370, 264 430" stroke="#9b7e63" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Branches -->
+    <g stroke="#4a382c" stroke-width="5" stroke-linecap="round">
+      <path d="M244 240 C222 208, 184 185, 145 175"/>
+      <path d="M256 240 C278 208, 316 185, 355 175"/>
+      <path d="M248 230 C235 190, 212 155, 195 125"/>
+      <path d="M252 230 C265 190, 288 155, 305 125"/>
+      <path d="M250 225 L250 105"/>
+    </g>
+
+    <!-- Organic leaf stippled canopy -->
+    <g stroke="#2f422b" stroke-width="1.2">
+      <!-- Deep green outer canopy clusters -->
+      <circle cx="250" cy="148" r="108" fill="#5b7b4f" fill-opacity="0.62" stroke="none"/>
+      <circle cx="160" cy="186" r="68" fill="#4f6e45" fill-opacity="0.65" stroke="none"/>
+      <circle cx="340" cy="186" r="68" fill="#4f6e45" fill-opacity="0.65" stroke="none"/>
+
+      <!-- Individual foliage leaves -->
+      <ellipse cx="250" cy="78" rx="9" ry="15" fill="#dce7c8"/>
+      <ellipse cx="222" cy="86" rx="10" ry="14" transform="rotate(-22 222 86)" fill="#bdd2a3"/>
+      <ellipse cx="278" cy="86" rx="10" ry="14" transform="rotate(22 278 86)" fill="#bdd2a3"/>
+      <ellipse cx="192" cy="104" rx="10" ry="15" transform="rotate(-35 192 104)" fill="#7fa26d"/>
+      <ellipse cx="308" cy="104" rx="10" ry="15" transform="rotate(35 308 104)" fill="#7fa26d"/>
+      <ellipse cx="160" cy="132" rx="10" ry="15" transform="rotate(-48 160 132)" fill="#628554"/>
+      <ellipse cx="340" cy="132" rx="10" ry="15" transform="rotate(48 340 132)" fill="#628554"/>
+      <ellipse cx="132" cy="168" rx="10" ry="15" transform="rotate(-62 132 168)" fill="#4e6f43"/>
+      <ellipse cx="368" cy="168" rx="10" ry="15" transform="rotate(62 368 168)" fill="#4e6f43"/>
+      <ellipse cx="114" cy="204" rx="10" ry="15" transform="rotate(-76 114 204)" fill="#5d7f50"/>
+      <ellipse cx="386" cy="204" rx="10" ry="15" transform="rotate(76 386 204)" fill="#5d7f50"/>
+
+      <!-- Inner glowing canopy leaves -->
+      <ellipse cx="250" cy="116" rx="10" ry="15" fill="#f7f5e1"/>
+      <ellipse cx="226" cy="124" rx="9" ry="14" transform="rotate(-18 226 124)" fill="#eef2d3"/>
+      <ellipse cx="274" cy="124" rx="9" ry="14" transform="rotate(18 274 124)" fill="#eef2d3"/>
+      <ellipse cx="204" cy="144" rx="9" ry="14" transform="rotate(-32 204 144)" fill="#cfe0b3"/>
+      <ellipse cx="296" cy="144" rx="9" ry="14" transform="rotate(32 296 144)" fill="#cfe0b3"/>
+      <ellipse cx="250" cy="150" rx="10" ry="15" fill="#faf8ea"/>
+      <ellipse cx="226" cy="162" rx="9" ry="14" transform="rotate(-20 226 162)" fill="#e4edd0"/>
+      <ellipse cx="274" cy="162" rx="9" ry="14" transform="rotate(20 274 162)" fill="#e4edd0"/>
+      <ellipse cx="176" cy="168" rx="9" ry="14" transform="rotate(-45 176 168)" fill="#96b884"/>
+      <ellipse cx="324" cy="168" rx="9" ry="14" transform="rotate(45 324 168)" fill="#96b884"/>
+      <ellipse cx="148" cy="198" rx="9" ry="14" transform="rotate(-55 148 198)" fill="#789b68"/>
+      <ellipse cx="352" cy="198" rx="9" ry="14" transform="rotate(55 352 198)" fill="#789b68"/>
+      <ellipse cx="196" cy="192" rx="9" ry="14" transform="rotate(-25 196 192)" fill="#adc89b"/>
+      <ellipse cx="304" cy="192" rx="9" ry="14" transform="rotate(25 304 192)" fill="#adc89b"/>
+      <ellipse cx="250" cy="186" rx="10" ry="14" fill="#eef4d8"/>
+    </g>
+  </g>
+
+  <circle cx="250" cy="250" r="208" stroke="#531922" stroke-width="3"/>
+</svg>
