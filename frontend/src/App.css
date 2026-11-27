@@ -1,0 +1,627 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 8%;
+  background: #faf8f5;
+  border-bottom: 1px solid #ede4db;
+}
+
+.logo {
+  font-size: 28px;
+  color: #6b3e26;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 16px;
+  color: #49413b;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #a56b43;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-secondary-btn {
+  background: #f1e8df;
+  border: 1px solid #decbb9;
+  color: #5c3621;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-secondary-btn:hover {
+  background: #e7d8c9;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-chip {
+  font-size: 13px;
+  color: #5c3621;
+  background: #f1e8df;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid #6b3e26;
+  color: #6b3e26;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-btn:hover {
+  background: #6b3e26;
+  color: white;
+}
+
+.banner-notice {
+  background: #f7efe6;
+  border-bottom: 1px solid #e3d1bf;
+  color: #5c3621;
+  padding: 10px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.banner-notice button {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #5c3621;
+}
+
+/* Hero section */
+
+.hero {
+  text-align: center;
+  padding: 96px 20px 104px;
+  background: #f1e8df;
+}
+
+.tagline {
+  color: #8a6245;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  color: #9a623d;
+}
+
+.hero-text {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  color: #6d6259;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.explore-btn {
+  background: #6b3e26;
+  color: white;
+  border: none;
+  padding: 15px 32px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.explore-btn:hover {
+  background: #4e2c1b;
+}
+
+/* Auctions */
+
+.auctions {
+  flex: 1;
+  padding: 72px 8%;
+  text-align: center;
+}
+
+.auctions h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.auctions > p {
+  color: #786d64;
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: 1px solid #d8c4b5;
+  color: #5c4b41;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-tab.active {
+  background: #6b3e26;
+  border-color: #6b3e26;
+  color: #ffffff;
+}
+
+.auction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.auction-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e8dfd6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(48, 37, 30, 0.04);
+}
+
+.art-placeholder {
+  position: relative;
+  background: #f1e8df;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.art-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+.detail-info .status-badge {
+  position: static;
+}
+
+.status-active {
+  background: #dff3e4;
+  color: #1f6b36;
+}
+
+.status-upcoming {
+  background: #fef3d6;
+  color: #8b5d00;
+}
+
+.status-ended,
+.status-cancelled {
+  background: #ebe4de;
+  color: #5b5049;
+}
+
+.auction-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b3e26;
+  background: #f5ece3;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.time-pill {
+  font-size: 12px;
+  color: #786d64;
+}
+
+.clickable-title {
+  font-size: 20px;
+  color: #24211f;
+  cursor: pointer;
+}
+
+.clickable-title:hover {
+  color: #6b3e26;
+}
+
+.artist-byline {
+  font-size: 14px;
+  color: #786d64;
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #faf6f1;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.price-label {
+  display: block;
+  font-size: 11px;
+  color: #85786e;
+  margin-bottom: 2px;
+}
+
+.bid-section {
+  display: flex;
+  gap: 8px;
+}
+
+.bid-section input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d8c4b5;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.bid-section button {
+  background: #6b3e26;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bid-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.details-btn {
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid #d8c4b5;
+  color: #5c3621;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details-btn:hover {
+  background: #faf6f1;
+}
+
+.winner-banner {
+  background: #edf6ef;
+  color: #225c34;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seller-note {
+  font-size: 13px;
+  color: #8a6245;
+  font-style: italic;
+}
+
+.empty-state,
+.muted-text {
+  color: #786d64;
+  font-size: 15px;
+}
+
+/* Footer */
+
+footer {
+  background: #30251e;
+  color: #e9ddd2;
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 14px;
+}
+
+/* Modals */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.auth-card,
+.detail-card {
+  background: #fffaf5;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.detail-card {
+  max-width: 720px;
+}
+
+.auth-card h2,
+.detail-card h2 {
+  color: #663e29;
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: #76665b;
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c4b41;
+  margin-bottom: 6px;
+}
+
+.auth-card input,
+.auth-card textarea,
+.auth-card select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #d8c4b5;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  background: #70432c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  color: #5c4b41;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #76665b;
+}
+
+.auth-switch span {
+  color: #75452e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-switch span:hover {
+  text-decoration: underline;
+}
+
+.form-feedback {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.form-feedback.error {
+  color: #a12622;
+}
+
+.form-feedback.success {
+  color: #1f6b36;
+}
+
+/* Detail Modal */
+
+.detail-header {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.detail-image {
+  background: #f1e8df;
+  height: 220px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 64px;
+  overflow: hidden;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-description {
+  margin: 12px 0;
+  color: #49413b;
+  line-height: 1.6;
+}
+
+.detail-timing {
+  font-size: 12px;
+  color: #786d64;
+}
+
+.detail-prices {
+  margin-bottom: 16px;
+}
+
+.detail-bid-form {
+  margin-bottom: 16px;
+}
+
+.bid-history {
+  margin-top: 20px;
+  border-top: 1px solid #e8dfd6;
+  padding-top: 16px;
+}
+
+.bid-history h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.bid-history ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bid-history li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #faf6f1;
+  border-radius: 8px;
+}
+
+.bid-history li small {
+  display: block;
+  color: #85786e;
+  font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 720px) {
+  .navbar {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 16px;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 72px 20px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .auctions {
+    padding: 56px 5%;
+  }
+
+  .detail-header {
+    grid-template-columns: 1fr;
+  }
+}
